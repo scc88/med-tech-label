@@ -4,6 +4,8 @@ DRAFT FHIR R5 Implementation Guide describing how to represent medical device la
 label, Instructions for Use (IFU / eIFU), patient information, implant card content and related
 documents - as structured, machine-readable FHIR documents.
 
+**Current build:** https://build.fhir.org/ig/scc88/med-tech-label/branches/main/en/index.html
+
 | | |
 |---|---|
 | Package id | `hl7.fhir.uv.med-tech-label` |
