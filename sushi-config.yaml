@@ -1,0 +1,75 @@
+id: hl7.fhir.uv.med-tech-label
+canonical: http://hl7.org/fhir/uv/med-tech-label
+name: MedTechLabel
+title: "Electronic Medical Device Labeling (eLabeling)"
+description: >-
+  This Implementation Guide describes how to represent the labeling of a medical device -
+  the label, the Instructions for Use (IFU / eIFU), patient information and related
+  documents - as structured, machine-readable FHIR R5 documents. It is the medical
+  device counterpart of the HL7 FHIR ePI (electronic Product Information) IG for
+  medicinal products.
+status: draft
+version: 0.1.0
+fhirVersion: 5.0.0
+copyrightYear: 2026+
+releaseLabel: ci-build
+license: CC0-1.0
+jurisdiction: http://unstats.un.org/unsd/methods/m49/m49.htm#001 "World"
+publisher:
+  name: HL7 International / Biomedical Research and Regulation
+  url: http://www.hl7.org/Special/committees/rcrim
+
+# HL7 universal-realm IGs must declare a sponsoring work group.
+# TODO: confirm sponsorship - BR&R (brr) by default, consistent with ePI / RTQ / PQI.
+# The Devices WG (dev) is the natural co-sponsor for device content.
+extension:
+  - url: http://hl7.org/fhir/StructureDefinition/structuredefinition-wg
+    valueCode: brr
+  - url: http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status
+    valueCode: draft
+  - url: http://hl7.org/fhir/StructureDefinition/structuredefinition-fmm
+    valueInteger: 0
+
+parameters:
+  apply-jurisdiction: true
+  apply-publisher: true
+  apply-version: true
+  apply-wg: true
+
+# The ePI IG is the sister specification; uncomment to reuse its artifacts
+# (e.g. shared Composition / Bundle patterns) once a dependency is needed.
+# dependencies:
+#   hl7.fhir.uv.emedicinal-product-info: current
+
+pages:
+  index.md:
+    title: Home
+  background.md:
+    title: Background and Regulatory Context
+  usecases.md:
+    title: Use Cases
+  structure.md:
+    title: eLabeling Document Structure
+  buildguide.md:
+    title: How to Build a Device eLabel
+  terminology.md:
+    title: Terminology
+  downloads.md:
+    title: Downloads
+  credits.md:
+    title: Credits
+
+menu:
+  Home: index.html
+  Background: background.html
+  Use Cases: usecases.html
+  eLabeling:
+    Document Structure: structure.html
+    Build Guide: buildguide.html
+    Terminology: terminology.html
+  Artifacts: artifacts.html
+  Downloads: downloads.html
+  Credits: credits.html
+
+instanceOptions:
+  manualSliceOrdering: true
