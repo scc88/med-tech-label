@@ -1,0 +1,41 @@
+{
+  "resourceType": "Device",
+  "id": "implant-gm0004521",
+  "meta": {
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ],
+    "profile": [
+      "http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Device-device-elabel"
+    ]
+  },
+  "status": "active",
+  "definition": {
+    "reference": {
+      "reference": "https://fhir.globalmed.example/DeviceDefinition/ultra-implantable-hh-4617"
+    }
+  },
+  "udiCarrier": [
+    {
+      "deviceIdentifier": "01234567891019",
+      "issuer": "http://hl7.org/fhir/NamingSystem/gs1-di",
+      "jurisdiction": "http://hl7.org/fhir/NamingSystem/eu-ec-udi",
+      "carrierHRF": "(01)01234567891019(17)310526(10)123456789(21)GM0004521",
+      "carrierAIDC": "MDEwMTIzNDU2Nzg5MTAxOTE3MzEwNTI2MTAxMjM0NTY3ODkdMjFHTTAwMDQ1MjE=",
+      "entryType": "barcode"
+    }
+  ],
+  "expirationDate": "2031-05-26",
+  "lotNumber": "123456789",
+  "serialNumber": "GM0004521",
+  "name": [
+    {
+      "value": "Ultra Implantable Humeral Head 46 x 17 mm, CoCr",
+      "type": "user-friendly-name"
+    }
+  ]
+}

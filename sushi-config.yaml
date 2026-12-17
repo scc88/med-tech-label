@@ -5,9 +5,7 @@ title: "Electronic Medical Device Labeling (eLabeling)"
 description: >-
   This Implementation Guide describes how to represent the labeling of a medical device -
   the label, the Instructions for Use (IFU / eIFU), patient information and related
-  documents - as structured, machine-readable FHIR R5 documents. It is the medical
-  device counterpart of the HL7 FHIR ePI (electronic Product Information) IG for
-  medicinal products.
+  documents - as structured, machine-readable FHIR R5 documents.
 status: draft
 version: 0.1.0
 fhirVersion: 5.0.0
@@ -31,27 +29,102 @@ extension:
     valueInteger: 0
 
 parameters:
+  path-suppressed-warnings: input/ignoreWarnings.txt
   apply-jurisdiction: true
   apply-publisher: true
   apply-version: true
   apply-wg: true
 
-# The ePI IG is the sister specification; uncomment to reuse its artifacts
-# (e.g. shared Composition / Bundle patterns) once a dependency is needed.
+# The ePI IG is the sister specification; uncomment to reuse its artifacts once a dependency is needed.
 # dependencies:
 #   hl7.fhir.uv.emedicinal-product-info: current
+
+# Examples are generated JSON in input/examples (see the private generator build_medtech_label.py)
+resources:
+  Bundle/mtl-implant-label:
+    name: "Implant label - Ultra Implantable humeral head"
+    description: "Sterile barrier system label of a fictitious class III humeral head as a FHIR document: one section per label information element (27), each pointing to the data it comes from."
+    exampleCanonical: http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Bundle-device-elabel
+  Bundle/mtl-patient-information-r1:
+    name: "Information for the patient, revision 1"
+    description: "Art. 18 information for the patient, revision 1 (the revision that applied at implantation)."
+    exampleCanonical: http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Bundle-device-elabel
+  Bundle/mtl-patient-information-r2:
+    name: "Information for the patient, revision 2"
+    description: "Revision 2 with lowered MRI limits; Composition.relatesTo replaces revision 1."
+    exampleCanonical: http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Bundle-device-elabel
+  Bundle/mtl-implant-card-record:
+    name: "Implant card record - Kari Nordmann"
+    description: "The completed implant card created by the hospital at implantation: Patient, implanted Device (UDI-PI), DeviceAssociation, Procedure, Provenance and the pinned patient information revision."
+    exampleCanonical: http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Bundle-implant-card-record
+  Bundle/mtl-manufacturer-master-data:
+    name: "Manufacturer master data - GlobalMed"
+    description: "Collection of the manufacturer's public master data: DeviceDefinition, manufacturer, EU authorised representative, notified body and CE certificate."
+    exampleBoolean: true
+  DeviceDefinition/ultra-implantable-hh-4617:
+    name: "DeviceDefinition - Ultra Implantable humeral head 46 x 17 mm"
+    description: "Device model (UDI-DI level) with materials, CMR substance hazard, authorised representative and implant card extensions."
+    exampleCanonical: http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/DeviceDefinition-device-elabel
+  Device/lot-123456789:
+    name: "Device - production lot 123456789"
+    description: "Lot-level production record that supplies the UDI-PI values printed on the carton label."
+    exampleCanonical: http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Device-device-elabel
+  Device/implant-gm0004521:
+    name: "Device - implanted unit SN GM0004521"
+    description: "The serialized unit implanted in the patient, with the UDI as scanned in theatre."
+    exampleCanonical: http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Device-device-elabel
+  DeviceAssociation/assoc-gm0004521:
+    name: "DeviceAssociation - implanted, right shoulder"
+    description: "Links the implanted unit to the patient and body site from the implantation date."
+    exampleCanonical: http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/DeviceAssociation-implant
+  Procedure/tsa-2027-02-03:
+    name: "Procedure - anatomic total shoulder arthroplasty"
+    description: "The implantation event at Example University Hospital."
+    exampleCanonical: http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Procedure-implantation
+  Organization/globalmed:
+    name: "Organization - GlobalMed (manufacturer)"
+    description: "Fictitious manufacturer established outside the EU."
+    exampleCanonical: http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Organization-device-elabel
+  Organization/meddevfront:
+    name: "Organization - MedDevFront (EU authorised representative)"
+    description: "Fictitious EU authorised representative."
+    exampleCanonical: http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Organization-device-elabel
+  Organization/nb-1234:
+    name: "Organization - Notified Body 1234"
+    description: "Fictitious notified body."
+    exampleCanonical: http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Organization-device-elabel
+  Organization/example-hospital:
+    name: "Organization - Example University Hospital"
+    description: "Fictitious healthcare institution that implants the device and completes the card."
+    exampleCanonical: http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Organization-device-elabel
+  RegulatedAuthorization/ce-ultra-implantable-hh:
+    name: "RegulatedAuthorization - CE certificate"
+    description: "Notified body certificate behind the CE marking on the label."
+    exampleBoolean: true
+  Patient/kari-nordmann:
+    name: "Patient - Kari Nordmann"
+    description: "Synthetic patient."
+    exampleBoolean: true
 
 pages:
   index.md:
     title: Home
-  background.md:
-    title: Background and Regulatory Context
+  how-it-works.md:
+    title: How It Works
   usecases.md:
     title: Use Cases
-  structure.md:
-    title: eLabeling Document Structure
   buildguide.md:
-    title: How to Build a Device eLabel
+    title: Build Overview
+  information-elements.md:
+    title: Information Elements
+  structure.md:
+    title: Labeling Documents
+  device-data.md:
+    title: Device and Production Data
+  implant-card.md:
+    title: Implant Card
+  background.md:
+    title: Background and Regulatory Context
   terminology.md:
     title: Terminology
   downloads.md:
@@ -61,12 +134,16 @@ pages:
 
 menu:
   Home: index.html
-  Background: background.html
+  How It Works: how-it-works.html
   Use Cases: usecases.html
-  eLabeling:
-    Document Structure: structure.html
-    Build Guide: buildguide.html
-    Terminology: terminology.html
+  Build:
+    Overview: buildguide.html
+    Information Elements: information-elements.html
+    Labeling Documents: structure.html
+    Device and Production Data: device-data.html
+    Implant Card: implant-card.html
+  Background: background.html
+  Terminology: terminology.html
   Artifacts: artifacts.html
   Downloads: downloads.html
   Credits: credits.html

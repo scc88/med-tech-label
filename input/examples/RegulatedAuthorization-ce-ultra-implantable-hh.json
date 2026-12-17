@@ -1,0 +1,48 @@
+{
+  "resourceType": "RegulatedAuthorization",
+  "id": "ce-ultra-implantable-hh",
+  "meta": {
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "identifier": [
+    {
+      "system": "https://nb-1234.example/certificates",
+      "value": "CE-1234-2026-0417"
+    }
+  ],
+  "subject": [
+    {
+      "reference": "DeviceDefinition/ultra-implantable-hh-4617"
+    }
+  ],
+  "type": {
+    "text": "EU MDR technical documentation certificate (CE marking with notified body number)"
+  },
+  "region": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "EU",
+          "display": "European Union"
+        }
+      ]
+    }
+  ],
+  "status": {
+    "text": "valid"
+  },
+  "statusDate": "2026-04-17",
+  "holder": {
+    "reference": "Organization/globalmed"
+  },
+  "regulator": {
+    "reference": "Organization/nb-1234"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "resourceType": "Organization",
+  "id": "nb-1234",
+  "meta": {
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ],
+    "profile": [
+      "http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Organization-device-elabel"
+    ]
+  },
+  "active": true,
+  "type": [
+    {
+      "text": "Notified body"
+    }
+  ],
+  "name": "Notified Body 1234 (fictitious)",
+  "contact": [
+    {
+      "address": {
+        "city": "Somewhere",
+        "country": "DE"
+      }
+    }
+  ],
+  "identifier": [
+    {
+      "system": "https://ec.europa.eu/growth/tools-databases/nando",
+      "value": "1234"
+    }
+  ]
+}

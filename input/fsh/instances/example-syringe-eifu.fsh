@@ -68,7 +68,7 @@ Usage: #inline
 
 
 Instance: ffa4ee47-088d-4146-8405-64012170d3a2
-InstanceOf: CompositionDeviceELabel
+InstanceOf: CompositionIFU
 Title: "Instructions for Use - SafeFlow 5 mL"
 Usage: #inline
 * identifier.system = "http://example.org/examplex/labeling-documents"

@@ -1,0 +1,26 @@
+{
+  "resourceType": "Organization",
+  "id": "example-hospital",
+  "meta": {
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ],
+    "profile": [
+      "http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Organization-device-elabel"
+    ]
+  },
+  "active": true,
+  "name": "Example University Hospital, Orthopaedic Department",
+  "contact": [
+    {
+      "address": {
+        "city": "Oslo",
+        "country": "NO"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "resourceType": "Device",
+  "id": "lot-123456789",
+  "meta": {
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ],
+    "profile": [
+      "http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Device-device-elabel"
+    ]
+  },
+  "status": "active",
+  "definition": {
+    "reference": {
+      "reference": "DeviceDefinition/ultra-implantable-hh-4617"
+    }
+  },
+  "udiCarrier": [
+    {
+      "deviceIdentifier": "01234567891019",
+      "issuer": "http://hl7.org/fhir/NamingSystem/gs1-di",
+      "jurisdiction": "http://hl7.org/fhir/NamingSystem/eu-ec-udi",
+      "carrierHRF": "(01)01234567891019(17)310526(10)123456789",
+      "entryType": "barcode"
+    }
+  ],
+  "manufactureDate": "2026-05-26",
+  "expirationDate": "2031-05-26",
+  "lotNumber": "123456789",
+  "note": [
+    {
+      "text": "Lot-level production record: supplies the UDI-PI values printed on the carton label."
+    }
+  ]
+}

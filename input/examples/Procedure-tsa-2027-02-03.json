@@ -1,0 +1,46 @@
+{
+  "resourceType": "Procedure",
+  "id": "tsa-2027-02-03",
+  "meta": {
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ],
+    "profile": [
+      "http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Procedure-implantation"
+    ]
+  },
+  "status": "completed",
+  "code": {
+    "text": "Anatomic total shoulder arthroplasty, right"
+  },
+  "subject": {
+    "reference": "Patient/kari-nordmann"
+  },
+  "occurrenceDateTime": "2027-02-03",
+  "performer": [
+    {
+      "actor": {
+        "reference": "Organization/example-hospital"
+      }
+    }
+  ],
+  "bodySite": [
+    {
+      "text": "Right shoulder"
+    }
+  ],
+  "focalDevice": [
+    {
+      "action": {
+        "text": "Implanted"
+      },
+      "manipulated": {
+        "reference": "Device/implant-gm0004521"
+      }
+    }
+  ]
+}

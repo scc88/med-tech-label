@@ -1,0 +1,41 @@
+{
+  "resourceType": "Organization",
+  "id": "meddevfront",
+  "meta": {
+    "security": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ],
+    "profile": [
+      "http://hl7.org/fhir/uv/med-tech-label/StructureDefinition/Organization-device-elabel"
+    ]
+  },
+  "active": true,
+  "type": [
+    {
+      "text": "EU authorised representative"
+    }
+  ],
+  "name": "MedDevFront",
+  "contact": [
+    {
+      "address": {
+        "line": [
+          "Somewhere Europe"
+        ],
+        "postalCode": "9070 A1",
+        "city": "Brussels",
+        "country": "BE"
+      }
+    }
+  ],
+  "identifier": [
+    {
+      "system": "https://ec.europa.eu/tools/eudamed/srn",
+      "value": "BE-AR-000099999"
+    }
+  ]
+}
