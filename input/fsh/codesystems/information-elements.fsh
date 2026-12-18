@@ -381,7 +381,7 @@ Description: "Draft master matrix of labeling information elements (implant labe
 * #L22 ^property[1].code = #regulatory-source
 * #L22 ^property[1].valueString = "Annex I 23.3(a)"
 * #L22 ^property[2].code = #standard
-* #L22 ^property[2].valueString = "ISO 20417 6.5.4 c; ISO 15223-1 5.2.12"
+* #L22 ^property[2].valueString = "ISO 20417 6.5.4 c; ISO 15223-1 5.2.11"
 * #L22 ^property[3].code = #owner
 * #L22 ^property[3].valueCode = #manufacturer
 * #L22 ^property[4].code = #applies-when
@@ -391,7 +391,7 @@ Description: "Draft master matrix of labeling information elements (implant labe
 * #L22 ^property[6].code = #fhir-fit
 * #L22 ^property[6].valueCode = #direct
 * #L22 ^property[7].code = #symbol
-* #L22 ^property[7].valueCode = #5.2.12
+* #L22 ^property[7].valueCode = #5.2.11
 * #L23 "Sterilized using irradiation (symbol)"
 * #L23 ^property[0].code = #artefact
 * #L23 ^property[0].valueCode = #label
@@ -868,7 +868,7 @@ Description: "Placeholder codes for ISO 15223-1:2021 symbols, keyed by clause nu
 * #5.2.4 "Sterilized using irradiation"
 * #5.2.6 "Do not resterilize"
 * #5.2.8 "Do not use if package is damaged"
-* #5.2.12 "Single sterile barrier system"
+* #5.2.11 "Single sterile barrier system"
 * #5.3.4 "Keep dry"
 * #5.3.6 "Upper limit of temperature"
 * #5.4.2 "Do not re-use"
